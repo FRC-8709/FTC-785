@@ -1,5 +1,4 @@
 package org.firstinspires.ftc.teamcode;
-package org.firstinspires.ftc.teamcode.Utils;
 
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -9,10 +8,6 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
-
-public class Motors {
-    DcMotor motor;
-}
 
 @Disabled
 @TeleOp(name="Motor Shall Turn", group ="Quinn Can't Code")
