@@ -13,6 +13,7 @@ public class JoystickDrive extends LinearOpMode {
     DcMotor rightMotorFront;
     DcMotor rightMotorBack;
     DcMotor shooter;
+    DcMotor intake2;
 
     double shooterPower = 0.5;      // starting shooter power
     boolean xWasPressed = false;    // for detecting a fresh X press
@@ -21,6 +22,7 @@ public class JoystickDrive extends LinearOpMode {
     public void runOpMode() {
         // All other motors
         shooter = hardwareMap.get(DcMotor.class, "shooter");
+        intake2 = hardwareMap.get(DcMotor.class, "intake2");
 
         //  Drive motors
         leftMotorFront = hardwareMap.get(DcMotor.class, "LMF");
@@ -70,6 +72,18 @@ public class JoystickDrive extends LinearOpMode {
                 testMotors();
             } else {
                 drive(forward * speed, strafe * speed);
+            }
+
+            if (gamepad1.y) {
+                intake2.setPower(.70);
+            } else {
+                intake2.setPower(0);
+            }
+
+            if (gamepad1.right_trigger_pressed) {
+                intake2.setDirection(DcMotorSimple.Direction.REVERSE);
+            } else {
+                intake2.setDirection(DcMotorSimple.Direction.FORWARD);
             }
 
             telemetry.addData("Forward", forward);
